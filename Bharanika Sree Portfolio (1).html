@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bharanika Sree — 3rd-year B.Tech Information Technology student at V.S.B Engineering College, Karur. Full Stack Development & AI/ML portfolio." />
+  <title>BS — Bharanika Sree | Full Stack &amp; AI/ML Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ======================================================================
+       Design Tokens & Editorial Dark Palette
+       ====================================================================== */
+    :root {
+      --bg-void: #070708;
+      --bg-obsidian: #0d0d0f;
+      --bg-surface: #131316;
+      --bg-elevated: #1a1a1f;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-copper: rgba(242, 128, 66, 0.45);
+
+      --text-primary: #f7f5f2;
+      --text-secondary: #a8a49d;
+      --text-muted: #706c66;
+
+      --copper: #f28042;
+      --copper-bright: #ff9a5c;
+      --copper-dim: rgba(242, 128, 66, 0.14);
+      --gold: #d9a760;
+      --status-green: #22c55e;
+
+      --radius-pill: 999px;
+      --radius-card: 18px;
+      --radius-sm: 10px;
+      --container-max: 1220px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--bg-void);
+    }
+
+    body {
+      font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.1rem, 3vw, 2.25rem);
+    }
+
+    /* ======================================================================
+       Top Navigation (BS Monogram, Nav Links, Pill CTA)
+       ====================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 7, 8, 0.82);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 1rem;
+    }
+
+    .monogram {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: -0.04em;
+    }
+
+    .monogram-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #1b1b20, #0c0c0e);
+      border: 1px solid var(--border-copper);
+      color: var(--copper-bright);
+      font-size: 0.95rem;
+      box-shadow: 0 0 24px rgba(242, 128, 66, 0.16);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+      padding: 0.25rem 0;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--copper);
+    }
+
+    .pill-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.15rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-copper);
+      background: rgba(242, 128, 66, 0.08);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.25s var(--ease-smooth);
+      white-space: nowrap;
+    }
+
+    .pill-cta:hover {
+      background: var(--copper);
+      color: #09090a;
+      border-color: var(--copper);
+      transform: translateY(-1px);
+    }
+
+    .burger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .burger span {
+      width: 18px;
+      height: 1.8px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      padding: 1rem 1.5rem 1.5rem;
+      background: var(--bg-obsidian);
+      border-bottom: 1px solid var(--border-hairline);
+      gap: 0.35rem;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 0.7rem 0.4rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .mobile-drawer a:last-child {
+      border-bottom: none;
+      color: var(--copper-bright);
+    }
+
+    /* ======================================================================
+       Hero Section (Split Editorial Layout + Sculptural Copper Orb)
+       ====================================================================== */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 76px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(2.5rem, 6vh, 4.5rem) 0 1.75rem;
+      background:
+        radial-gradient(ellipse 60% 55% at 78% 46%, rgba(242, 128, 66, 0.12), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 15% 20%, rgba(217, 167, 96, 0.05), transparent 65%),
+        var(--bg-void);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4rem);
+      margin: auto 0;
+    }
+
+    .hero-greeting {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2.65rem, 5.4vw, 4.65rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title .copper-phrase {
+      display: block;
+      color: var(--copper);
+    }
+
+    .hero-copy {
+      max-width: 540px;
+      font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+      color: var(--text-secondary);
+      margin-bottom: 2.15rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .btn-copper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.92rem 1.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--copper);
+      color: #09090a;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 10px 30px rgba(242, 128, 66, 0.25);
+      transition: transform 0.25s var(--ease-smooth), background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-copper:hover {
+      background: var(--copper-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(242, 128, 66, 0.36);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.55rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease-smooth);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-copper);
+      background: rgba(242, 128, 66, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .play-dot {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(242, 128, 66, 0.18);
+      color: var(--copper-bright);
+      font-size: 0.65rem;
+    }
+
+    /* Sculptural 3D-Styled Glowing Copper-Ringed Dark Orb */
+    .orb-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: clamp(320px, 46vw, 490px);
+      perspective: 1100px;
+    }
+
+    .orb-ambient {
+      position: absolute;
+      width: 78%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 128, 66, 0.22) 0%, rgba(242, 128, 66, 0.04) 48%, transparent 72%);
+      filter: blur(22px);
+      pointer-events: none;
+    }
+
+    .sculpt-orb {
+      position: relative;
+      width: clamp(245px, 34vw, 370px);
+      aspect-ratio: 1.05 / 1;
+      border-radius: 44% 56% 52% 48% / 46% 42% 58% 54%;
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.09), transparent 36%),
+        radial-gradient(circle at 76% 78%, rgba(242, 128, 66, 0.18), transparent 45%),
+        linear-gradient(155deg, #1b1b20 0%, #0d0d10 55%, #060607 100%);
+      box-shadow:
+        inset 0 2px 14px rgba(255, 255, 255, 0.08),
+        inset -16px -18px 34px rgba(0, 0, 0, 0.85),
+        0 28px 70px rgba(0, 0, 0, 0.85);
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--ease-smooth);
+      overflow: hidden;
+    }
+
+    .sculpt-orb::before {
+      content: "";
+      position: absolute;
+      inset: -14%;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: var(--copper-bright);
+      border-right-color: var(--copper);
+      transform: rotate(-34deg) skewX(-18deg);
+      box-shadow:
+        0 0 24px rgba(242, 128, 66, 0.72),
+        inset 0 0 18px rgba(242, 128, 66, 0.45);
+      pointer-events: none;
+    }
+
+    .sculpt-orb::after {
+      content: "";
+      position: absolute;
+      top: 12%;
+      right: -12%;
+      width: 125%;
+      height: 78%;
+      border-radius: 50%;
+      border-right: 4px solid var(--copper-bright);
+      border-top: 2px solid rgba(255, 154, 92, 0.65);
+      filter: drop-shadow(0 0 14px rgba(242, 128, 66, 0.85));
+      transform: rotate(26deg);
+      pointer-events: none;
+    }
+
+    .status-pill {
+      position: absolute;
+      right: clamp(0.25rem, 3vw, 1.5rem);
+      bottom: clamp(1rem, 4vw, 2.25rem);
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.62rem 1rem;
+      border-radius: var(--radius-pill);
+      background: rgba(17, 17, 21, 0.9);
+      border: 1px solid var(--border-hairline);
+      backdrop-filter: blur(12px);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-green);
+      box-shadow: 0 0 10px var(--status-green);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.25); }
+    }
+
+    /* Bottom Social & Scroll Strip */
+    .hero-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.75rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .social-links a {
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .social-links a:hover {
+      color: var(--copper-bright);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--text-secondary);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .scroll-cue:hover {
+      color: var(--copper-bright);
+      transform: translateY(2px);
+    }
+
+    /* ======================================================================
+       Sections & Editorial Cards
+       ====================================================================== */
+    .section {
+      padding: clamp(4.25rem, 8vw, 6.5rem) 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 0.55rem;
+    }
+
+    .section-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    .section-sub {
+      max-width: 500px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 1.75rem;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .panel p + p {
+      margin-top: 1rem;
+    }
+
+    .panel p {
+      color: var(--text-secondary);
+    }
+
+    .panel strong {
+      color: var(--text-primary);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .metric-value {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-value.copper {
+      color: var(--copper-bright);
+      font-size: 1.45rem;
+    }
+
+    /* Skills Cards (No proficiency percentages) */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .skill-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 1.4rem;
+      transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-copper);
+      background: var(--bg-elevated);
+    }
+
+    .skill-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.55rem;
+    }
+
+    .skill-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .level-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.16rem 0.52rem;
+      border-radius: var(--radius-pill);
+      color: var(--copper-bright);
+      background: var(--copper-dim);
+      border: 1px solid rgba(242, 128, 66, 0.35);
+    }
+
+    .skill-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #16161a 0%, #101013 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 1.85rem;
+      transition: transform 0.3s var(--ease-smooth), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-copper);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(242, 128, 66, 0.18);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.15rem;
+    }
+
+    .project-num {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--copper);
+      letter-spacing: 0.12em;
+    }
+
+    .project-inspect {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: color 0.2s ease;
+    }
+
+    .project-card:hover .project-inspect {
+      color: var(--copper-bright);
+    }
+
+    .project-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      flex: 1;
+      margin-bottom: 1.4rem;
+    }
+
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .stack-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+    }
+
+    /* Experience Cards */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .exp-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--copper);
+      border-radius: var(--radius-card);
+      padding: 1.85rem;
+    }
+
+    .exp-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--copper-bright);
+      margin-bottom: 0.55rem;
+    }
+
+    .exp-org {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-role {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .exp-desc {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 1.65rem 1.85rem;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--copper);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-value {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .contact-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .copy-btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--copper);
+      color: var(--copper-bright);
+    }
+
+    .footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--border-hairline);
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Project Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(4, 4, 5, 0.78);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-copper);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+      border-color: var(--copper);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease-smooth), transform 0.65s var(--ease-smooth);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ======================================================================
+       Responsive Breakpoints
+       ====================================================================== */
+    @media (max-width: 1024px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-menu,
+      .topbar .pill-cta {
+        display: none;
+      }
+      .burger {
+        display: flex;
+      }
+      .hero {
+        min-height: auto;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .orb-stage {
+        order: -1;
+        min-height: 290px;
+      }
+      .about-grid,
+      .experience-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-copper,
+      .btn-ghost {
+        justify-content: center;
+      }
+      .contact-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="monogram" aria-label="Bharanika Sree Home">
+        <span class="monogram-mark">BS</span>
+        <span>Bharanika Sree</span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Primary">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Works</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <a href="#contact" class="pill-cta">Let's Talk ↗</a>
+
+      <button type="button" class="burger" id="burgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Works</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-greeting">Hi, I'm Bharanika Sree ✦</p>
+          <h1 class="hero-title">
+            I Build
+            <span class="copper-phrase">Full Stack &amp; AI</span>
+            Systems That Scale.
+          </h1>
+          <p class="hero-copy">
+            3rd-year B.Tech Information Technology student at V.S.B Engineering College, Karur — crafting
+            responsive web applications, backend APIs, and applied AI/ML solutions.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-copper">View My Work ↗</a>
+            <a href="#experience" class="btn-ghost">
+              <span class="play-dot">▶</span>
+              Internship Journey
+            </a>
+          </div>
+        </div>
+
+        <div class="orb-stage" id="orbStage" aria-hidden="true">
+          <div class="orb-ambient"></div>
+          <div class="sculpt-orb" id="sculptOrb"></div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Open to internships &amp; roles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-strip">
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/bharanika-sree-13806b38a?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:senthilthalaiyur@gmail.com">Email</a>
+          <a href="#projects">Projects</a>
+        </div>
+        <a href="#about" class="scroll-cue">Scroll Down ↓</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Profile</p>
+            <h2 class="section-title">About Bharanika Sree</h2>
+          </div>
+          <p class="section-sub">
+            Focused on full stack engineering, relational databases, and practical machine learning systems.
+          </p>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="panel">
+            <p>
+              I am a <strong>3rd-year B.Tech Information Technology</strong> student at
+              <strong>V.S.B Engineering College, Karur</strong> with an academic score of <strong>83.4%</strong>.
+              My work bridges clean software architecture with applied AI/ML.
+            </p>
+            <p>
+              From building recruitment platforms to training deep learning models for voice-cloning
+              detection and query-driven assistants, I prioritize clarity, maintainability, and real-world utility.
+            </p>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-label">Degree</div>
+              <div class="metric-value">B.Tech IT</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Academic Score</div>
+              <div class="metric-value copper">83.4%</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">College</div>
+              <div class="metric-value">V.S.B Engineering College</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Location</div>
+              <div class="metric-value">Karur, India</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Selected Works</p>
+            <h2 class="section-title">Featured Projects</h2>
+          </div>
+          <p class="section-sub">
+            Click any project card to inspect its architecture notes and technology stack.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal" data-project="voice">
+            <div class="project-top">
+              <span class="project-num">01 / AI &amp; SECURITY</span>
+              <span class="project-inspect">Details ↗</span>
+            </div>
+            <h3 class="project-title">
+              AI-Powered Real-Time Detection and Prevention of Voice Cloning Impersonation Attacks
+            </h3>
+            <p class="project-desc">
+              An AI/ML-based project designed to detect voice cloning and audio impersonation attacks by
+              analyzing audio features and identifying genuine and spoofed voices.
+            </p>
+            <div class="stack-list">
+              <span class="stack-chip">Python</span>
+              <span class="stack-chip">Librosa</span>
+              <span class="stack-chip">PyTorch</span>
+              <span class="stack-chip">CNN</span>
+              <span class="stack-chip">FastAPI</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-project="hiring">
+            <div class="project-top">
+              <span class="project-num">02 / FULL STACK</span>
+              <span class="project-inspect">Details ↗</span>
+            </div>
+            <h3 class="project-title">Hiring Management System</h3>
+            <p class="project-desc">
+              A web-based application designed to simplify recruitment processes and manage hiring
+              activities efficiently.
+            </p>
+            <div class="stack-list">
+              <span class="stack-chip">React</span>
+              <span class="stack-chip">TypeScript</span>
+              <span class="stack-chip">Supabase</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-project="querymind">
+            <div class="project-top">
+              <span class="project-num">03 / BACKEND &amp; AI</span>
+              <span class="project-inspect">Details ↗</span>
+            </div>
+            <h3 class="project-title">QueryMind AI</h3>
+            <p class="project-desc">
+              An AI-powered application that allows users to ask questions and retrieve useful information
+              using an intelligent query system.
+            </p>
+            <div class="stack-list">
+              <span class="stack-chip">Java</span>
+              <span class="stack-chip">Spring Boot</span>
+              <span class="stack-chip">SQLite</span>
+              <span class="stack-chip">Gemini API</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Capabilities</p>
+            <h2 class="section-title">Technical Skills</h2>
+          </div>
+          <p class="section-sub">
+            Core programming languages, database tooling, version control, and AI/ML fundamentals.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <span class="skill-tag">Backend</span>
+            <h3 class="skill-name">Java</h3>
+            <p class="skill-desc">Object-oriented programming and Spring Boot service development.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-tag">AI &amp; Scripting</span>
+            <h3 class="skill-name">Python</h3>
+            <p class="skill-desc">Audio analysis, API services, and deep learning workflows.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-tag">Markup</span>
+            <h3 class="skill-name">HTML</h3>
+            <p class="skill-desc">Semantic document structure and accessible layouts.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-tag">Styling</span>
+            <h3 class="skill-name">CSS</h3>
+            <p class="skill-desc">Responsive grids, editorial typography, and motion cues.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-tag">Workflow</span>
+            <h3 class="skill-name">Git &amp; GitHub</h3>
+            <p class="skill-desc">Version control, commits, and collaborative repositories.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-tag">Intelligence</span>
+            <h3 class="skill-name">Basic AI/ML</h3>
+            <p class="skill-desc">Feature extraction, CNN concepts, and LLM API integration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internship Experience -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Experience</p>
+            <h2 class="section-title">Internship Experience</h2>
+          </div>
+          <p class="section-sub">
+            Hands-on engineering exposure across full stack product development.
+          </p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="exp-card reveal">
+            <span class="exp-badge">Project-Based Learning Internship</span>
+            <h3 class="exp-org">EdBytes</h3>
+            <p class="exp-role">Domain: Full Stack Development</p>
+            <p class="exp-desc">
+              Hands-on project development and practical learning focused on end-to-end web application workflows.
+            </p>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-badge">Hiring Management System Internship</span>
+            <h3 class="exp-org">Gen Z Solutions Pvt. Ltd.</h3>
+            <p class="exp-role">Role: Full Stack Development Intern</p>
+            <p class="exp-desc">
+              Worked on full stack development tasks supporting recruitment workflows and system features.
+            </p>
+          </article>
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Get In Touch</p>
+            <h2 class="section-title">Contact</h2>
+          </div>
+          <p class="section-sub">
+            Reach out directly via email or connect with me on LinkedIn.
+          </p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">
+                <a href="mailto:senthilthalaiyur@gmail.com">senthilthalaiyur@gmail.com</a>
+              </div>
+              <div class="contact-hint">Click to send an email directly</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="senthilthalaiyur@gmail.com">Copy</button>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-value">
+                <a href="https://www.linkedin.com/in/bharanika-sree-13806b38a?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">linkedin.com/in/bharanika-sree-13806b38a</a>
+              </div>
+              <div class="contact-hint">Opens profile in a new tab</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="https://www.linkedin.com/in/bharanika-sree-13806b38a?utm_source=share_via&utm_content=profile&utm_medium=member_android">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Bharanika Sree · B.Tech Information Technology · V.S.B Engineering College, Karur
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="modalCategory">Project Brief</p>
+          <h3 class="project-title" id="modalTitle"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      </div>
+      <p class="project-desc" id="modalDesc"></p>
+      <div class="stack-list" id="modalStack"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Drawer Toggle
+      const burgerBtn = document.getElementById("burgerBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+
+      burgerBtn.addEventListener("click", () => {
+        const expanded = burgerBtn.getAttribute("aria-expanded") === "true";
+        burgerBtn.setAttribute("aria-expanded", String(!expanded));
+        mobileDrawer.classList.toggle("open");
+      });
+
+      mobileDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          burgerBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Subtle Pointer Tilt on Copper-Ringed Sculptural Orb
+      const orbStage = document.getElementById("orbStage");
+      const sculptOrb = document.getElementById("sculptOrb");
+
+      if (orbStage && sculptOrb && window.matchMedia("(pointer: fine)").matches) {
+        orbStage.addEventListener("mousemove", (e) => {
+          const rect = orbStage.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          sculptOrb.style.transform = `rotateY(${nx * 24}deg) rotateX(${-ny * 20}deg)`;
+        });
+
+        orbStage.addEventListener("mouseleave", () => {
+          sculptOrb.style.transform = "rotateY(0deg) rotateX(0deg)";
+        });
+      }
+
+      // Active Nav Link on Scroll
+      const sections = document.querySelectorAll("main section[id]");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              navLinks.forEach((link) => {
+                const target = link.getAttribute("href").slice(1);
+                const matches = target === id || (id === "projects" && target === "projects");
+                link.classList.toggle("active", matches);
+              });
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+      sections.forEach((sec) => sectionObserver.observe(sec));
+
+      // Scroll Reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      reveals.forEach((el) => revealObserver.observe(el));
+
+      // Project Detail Modal
+      const projectData = {
+        voice: {
+          category: "01 / AI & Audio Security",
+          title: "AI-Powered Real-Time Detection and Prevention of Voice Cloning Impersonation Attacks",
+          desc: "An AI/ML-based project designed to detect voice cloning and audio impersonation attacks by analyzing audio features and identifying genuine and spoofed voices.",
+          stack: ["Python", "Librosa", "PyTorch", "CNN", "FastAPI"]
+        },
+        hiring: {
+          category: "02 / Full Stack Web App",
+          title: "Hiring Management System",
+          desc: "A web-based application designed to simplify recruitment processes and manage hiring activities efficiently.",
+          stack: ["React", "TypeScript", "Supabase"]
+        },
+        querymind: {
+          category: "03 / Backend & LLM Integration",
+          title: "QueryMind AI",
+          desc: "An AI-powered application that allows users to ask questions and retrieve useful information using an intelligent query system.",
+          stack: ["Java", "Spring Boot", "SQLite", "Gemini API"]
+        }
+      };
+
+      const modal = document.getElementById("projectModal");
+      const modalCategory = document.getElementById("modalCategory");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalStack = document.getElementById("modalStack");
+      const modalClose = document.getElementById("modalClose");
+
+      document.querySelectorAll(".project-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const item = projectData[card.dataset.project];
+          if (!item) return;
+          modalCategory.textContent = item.category;
+          modalTitle.textContent = item.title;
+          modalDesc.textContent = item.desc;
+          modalStack.innerHTML = item.stack
+            .map((tech) => `<span class="stack-chip">${tech}</span>`)
+            .join("");
+          modal.classList.add("open");
+        });
+      });
+
+      const closeModal = () => modal.classList.remove("open");
+      modalClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      // Clipboard Copy for Placeholders
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const text = btn.dataset.copy;
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand("copy");
+            const prev = btn.textContent;
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = prev; }, 1400);
+          } finally {
+            document.body.removeChild(temp);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
